@@ -713,13 +713,14 @@ class BaseSlackEventHandler(EventHandler):
         """Handle events with no matching handler.
 
         This is called as a fallback when no specific handler is found.
-        Default implementation is a no-op.
+        Default implementation only logs the event type at debug level.
 
         Parameters
         ----------
         event : Dict[str, Any]
             The Slack event payload
         """
+        _LOG.debug(f"No handler for event type={event.get('type')}, subtype={event.get('subtype')}")
 
     # Private method to resolve the appropriate handler
 

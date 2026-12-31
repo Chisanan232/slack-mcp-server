@@ -451,3 +451,81 @@ class TestSlackEventConsumer:
 
         # Restore the original consume method
         mock_backend.consume = original_consume  # type: ignore
+
+
+class _CapturingHandler(BaseSlackEventHandler):
+    """Captures every event that reaches ``handle_event`` exactly as received."""
+
+    def __init__(self) -> None:
+        """Initialize with no captured events."""
+        self.received: List[Dict[str, Any]] = []
+
+    async def handle_event(self, event: Dict[str, Any]) -> None:
+        """Capture the event."""
+        self.received.append(event)
+
+
+async def _run_consumer_over(payloads: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    backend = MockMessageQueueBackend()
+    backend.events = payloads
+    capturing = _CapturingHandler()
+    consumer = SlackEventConsumer(backend, handler=capturing)
+
+    async def unused(event: Dict[str, Any]) -> None:
+        pass
+
+    task = asyncio.create_task(consumer.run(handler=unused))
+    await asyncio.sleep(0.2)
+    await consumer.shutdown()
+    await task
+    return capturing.received
+
+
+class TestEventCallbackUnwrapping:
+    """The consumer hands handlers the inner event of an ``event_callback`` envelope."""
+
+    @pytest.mark.asyncio
+    async def test_envelope_is_unwrapped_and_metadata_exposed(self) -> None:
+        received = await _run_consumer_over(
+            [
+                {
+                    "type": "event_callback",
+                    "team_id": "T0DUMMY01",
+                    "event_id": "Ev0DUMMY001",
+                    "api_app_id": "A0DUMMY01",
+                    "event": {"type": "reaction_added", "reaction": "+1"},
+                }
+            ]
+        )
+
+        assert len(received) == 1
+        assert received[0]["type"] == "reaction_added"
+        assert received[0]["reaction"] == "+1"
+        assert received[0]["team_id"] == "T0DUMMY01"
+        assert received[0]["event_id"] == "Ev0DUMMY001"
+        assert received[0]["api_app_id"] == "A0DUMMY01"
+
+    @pytest.mark.asyncio
+    async def test_inner_fields_are_not_overwritten_by_envelope_metadata(self) -> None:
+        received = await _run_consumer_over(
+            [
+                {
+                    "type": "event_callback",
+                    "team_id": "T0OUTER01",
+                    "event": {"type": "message", "team_id": "T0INNER01"},
+                }
+            ]
+        )
+
+        assert received[0]["team_id"] == "T0INNER01"
+
+    @pytest.mark.asyncio
+    async def test_payload_without_event_callback_type_is_passed_through_untouched(self) -> None:
+        payloads: List[Dict[str, Any]] = [
+            {"type": "message", "text": "already inner", "event": {"type": "ignored"}},
+            {"type": "event_callback", "event": "not-a-dict"},
+        ]
+
+        received = await _run_consumer_over([dict(p) for p in payloads])
+
+        assert received == payloads

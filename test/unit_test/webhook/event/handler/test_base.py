@@ -10,6 +10,7 @@ This module tests the BaseSlackEventHandler functionality including:
 
 from __future__ import annotations
 
+import logging
 from typing import Any, Dict, List
 from unittest.mock import AsyncMock, patch
 
@@ -214,3 +215,27 @@ class TestExtensiveHandler:
 
         assert event_type in handler.handled_events
         assert handler.handled_events[event_type]["data"] == f"Test data for {event_type}"
+
+
+@pytest.mark.asyncio
+async def test_on_unknown_logs_at_debug() -> None:
+    """Unmatched events are observable at debug level instead of being silently dropped."""
+    # slack_mcp.logging.setup_logging() sets propagate=False on the package logger, so caplog (root handler)
+    # sees nothing once any earlier test configured logging; attach a handler to the emitting logger itself.
+    records: List[logging.LogRecord] = []
+
+    class _Collect(logging.Handler):
+        def emit(self, record: logging.LogRecord) -> None:
+            records.append(record)
+
+    target = logging.getLogger("slack_mcp.webhook.event.handler.base")
+    handler, old_level = _Collect(level=logging.DEBUG), target.level
+    target.addHandler(handler)
+    target.setLevel(logging.DEBUG)
+    try:
+        await BaseSlackEventHandler().handle_event({"type": "no_such_event_type"})
+    finally:
+        target.removeHandler(handler)
+        target.setLevel(old_level)
+
+    assert any("no_such_event_type" in record.getMessage() for record in records)
