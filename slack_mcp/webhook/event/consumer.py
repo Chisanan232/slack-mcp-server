@@ -117,6 +117,9 @@ __all__ = ["SlackEventConsumer"]
 
 _LOG = logging.getLogger(__name__)
 
+# Events API envelope fields exposed to handlers alongside the inner event.
+_ENVELOPE_METADATA_KEYS = ("team_id", "event_id", "api_app_id", "event_time")
+
 
 class SlackEventConsumer(AsyncLoopConsumer):
     """Consume Slack events from a queue and route to handlers.
@@ -216,7 +219,28 @@ class SlackEventConsumer(AsyncLoopConsumer):
         event : Dict[str, Any]
             The Slack event payload
         """
+        event = self._unwrap_event_callback(event)
         _LOG.debug(f"Processing event type={event.get('type')}, subtype={event.get('subtype')}")
 
         # Always use the handler (which is now guaranteed to exist)
         await self._slack_handler.handle_event(event)
+
+    @staticmethod
+    def _unwrap_event_callback(payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Return the inner event of an Events API ``event_callback`` envelope.
+
+        Handlers dispatch on the inner event's ``type``/``subtype`` (e.g. ``app_mention``), but the
+        webhook publishes the whole envelope whose top-level ``type`` is ``event_callback``.
+        Envelope metadata (``team_id``, ``event_id``, ``api_app_id``, ``event_time``) is copied onto
+        the inner event only where the inner event does not already define that key.
+        Any other payload is returned unchanged.
+        """
+        inner = payload.get("event")
+        if payload.get("type") != "event_callback" or not isinstance(inner, dict):
+            return payload
+
+        unwrapped = dict(inner)
+        for key in _ENVELOPE_METADATA_KEYS:
+            if key in payload:
+                unwrapped.setdefault(key, payload[key])
+        return unwrapped
