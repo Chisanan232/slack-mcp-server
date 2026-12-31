@@ -210,7 +210,8 @@ def add_logging_arguments(parser):
         "--log-format",
         dest="log_format",
         default=settings.log_format,
-        help=f"Log message format (default: '{settings.log_format}')",
+        # argparse %-formats help text, so literal % in the default format must be escaped
+        help=f"Log message format (default: '{settings.log_format.replace('%', '%%')}')",
     )
 
     return parser
