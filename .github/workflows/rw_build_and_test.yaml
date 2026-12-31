@@ -26,7 +26,7 @@ jobs:
       test_type: unit-test
       test_folder: './test/unit_test'
       python-versions: '["3.13"]'
-      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-14"]'
+      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-15"]'
       pre_test_script: 'curl -s https://slack.com/api/auth.test -H "Authorization: Bearer $SLACK_BOT_TOKEN"'
 
   run_integration-test:
@@ -36,7 +36,7 @@ jobs:
       test_type: integration-test
       test_folder: './test/integration_test'
       python-versions: '["3.13"]'
-      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-14"]'
+      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-15"]'
       pre_test_script: 'curl -s https://slack.com/api/auth.test -H "Authorization: Bearer $SLACK_BOT_TOKEN"'
 
   run_one_e2e-test:
@@ -62,7 +62,7 @@ jobs:
       test_folder: './test/e2e_test'
       max-parallel: 1
       python-versions: '["3.13"]'
-      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-14"]'
+      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-15"]'
       pre_test_script: 'curl -s https://slack.com/api/auth.test -H "Authorization: Bearer $SLACK_BOT_TOKEN"'
       with-environment-variables: ${{ inputs.with-environment-variables }}
     secrets:
@@ -75,7 +75,7 @@ jobs:
       test_type: contract-test
       test_folder: './test/contract_test'
       python-versions: '["3.13"]'
-      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-14"]'
+      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-15"]'
       pre_test_script: 'curl -s https://slack.com/api/auth.test -H "Authorization: Bearer $SLACK_BOT_TOKEN"'
 
   run_script-test:
@@ -85,7 +85,7 @@ jobs:
       test_type: ci-script-test
       test_folder: './test/ci_script_test'
       python-versions: '["3.13"]'
-      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-14"]'
+      operating-systems: '["ubuntu-latest", "ubuntu-22.04", "macos-latest", "macos-15"]'
       pre_test_script: 'curl -s https://slack.com/api/auth.test -H "Authorization: Bearer $SLACK_BOT_TOKEN"'
 
   unit-test_codecov:
