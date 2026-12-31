@@ -269,3 +269,59 @@ def test_entry_exits_non_zero_when_socket_mode_retries_are_exhausted(monkeypatch
         settings_mod._settings = None
 
     assert exit_info.value.code == 1
+
+
+@pytest.mark.asyncio
+async def test_queue_publish_error_is_logged_and_does_not_break_delivery(
+    slack: FakeSlack, backend: RecordingBackend
+) -> None:
+    attempts: List[str] = []
+
+    async def failing_publish(topic: str, message: Dict[str, Any]) -> None:
+        attempts.append(topic)
+        raise RuntimeError("queue down")
+
+    backend.publish = failing_publish  # type: ignore[method-assign]
+    handler = _handler()
+    task = asyncio.create_task(handler.start())
+    await _until(lambda: slack.connect.await_count == 1)
+
+    await slack.deliver(handler, _events_api_request(APP_MENTION))
+    await _until(lambda: len(attempts) >= 1)  # Bolt runs the listener as a background task
+    await asyncio.sleep(0.05)
+
+    assert len(attempts) == 1
+    assert len(slack.acks) == 1  # Slack is still acked, the failure is only logged
+
+    await handler.stop()
+    await asyncio.wait_for(task, timeout=2)
+
+
+@pytest.mark.asyncio
+async def test_unexpected_end_of_serving_is_treated_as_a_failed_attempt(
+    slack: FakeSlack, backend: RecordingBackend, instant_backoff: mock.AsyncMock
+) -> None:
+    handler = _handler()
+    handler._max_reconnect_attempts = 2
+
+    with mock.patch(
+        "slack_bolt.adapter.socket_mode.async_handler.AsyncSocketModeHandler.start_async",
+        mock.AsyncMock(return_value=None),
+    ) as serving:
+        with pytest.raises(SocketModeConnectionError):
+            await handler.start()
+
+    assert serving.await_count == 2  # retried, not silently treated as a clean stop
+
+
+@pytest.mark.asyncio
+async def test_cancelling_start_propagates_cancellation(slack: FakeSlack, backend: RecordingBackend) -> None:
+    handler = _handler()
+    task = asyncio.create_task(handler.start())
+    await _until(lambda: slack.connect.await_count == 1)
+
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+
+    await handler.stop()
