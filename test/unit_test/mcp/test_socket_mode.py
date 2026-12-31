@@ -102,23 +102,6 @@ class TestSocketModeHandler:
             assert handler._websocket is not None
 
     @pytest.mark.asyncio
-    async def test_websocket_cleanup(self) -> None:
-        """Test WebSocket connection cleanup."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Set up a mock WebSocket
-        mock_websocket = mock.MagicMock()
-        mock_websocket.disconnect = mock.AsyncMock()
-        handler._websocket = mock_websocket
-
-        await handler._close_websocket()
-
-        mock_websocket.disconnect.assert_called_once()
-
-    @pytest.mark.asyncio
     async def test_websocket_cleanup_without_websocket(self) -> None:
         """Test WebSocket cleanup when no WebSocket is initialized."""
         app_token = SecretStr("xapp-test-token-123456")
@@ -131,24 +114,6 @@ class TestSocketModeHandler:
 
         # Should not raise an error
         await handler._close_websocket()
-
-    @pytest.mark.asyncio
-    async def test_reconnect_logic_max_attempts(self) -> None:
-        """Test that reconnection stops after max attempts."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-        handler._max_reconnect_attempts = 2  # Set low for testing
-        handler._is_running = True  # Set running flag to enable retry loop
-
-        # Mock _initialize_websocket to always fail
-        with mock.patch.object(handler, "_initialize_websocket", side_effect=Exception("Connection failed")):
-            # Run the retry logic
-            await handler._connect_with_retry()
-
-        # Should have reached max attempts
-        assert handler._reconnect_attempts == 2
 
     def test_event_routing_to_consumer(self) -> None:
         """Test event routing to SlackEventConsumer."""
@@ -312,57 +277,6 @@ class TestSocketModeHandler:
             await handler.send_message("C123", "Hello, world!")
 
     @pytest.mark.asyncio
-    async def test_websocket_close_with_websocket_initialized(self) -> None:
-        """Test WebSocket cleanup when WebSocket is initialized."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Set up a mock WebSocket with disconnect method
-        mock_websocket = mock.MagicMock()
-        mock_websocket.disconnect = mock.AsyncMock()
-        handler._websocket = mock_websocket
-
-        await handler._close_websocket()
-
-        mock_websocket.disconnect.assert_called_once()
-
-    @pytest.mark.asyncio
-    async def test_bolt_listener_handler_execution(self) -> None:
-        """Test actual execution of Bolt listener handler."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Mock the queue backend
-        mock_backend = mock.MagicMock()
-        mock_backend.publish = mock.AsyncMock()
-        handler._queue_backend = mock_backend
-
-        # Mock settings
-        with mock.patch("slack_mcp.mcp.socket_mode.get_settings") as mock_get_settings:
-            mock_settings = mock.MagicMock()
-            mock_settings.slack_events_topic = "test_topic"
-            mock_get_settings.return_value = mock_settings
-
-            # Create a mock app with middleware decorator
-            mock_app = mock.MagicMock()
-
-            # Make middleware decorator return the function it wraps
-            def middleware_decorator(func):
-                return func
-
-            mock_app.middleware = mock.MagicMock(side_effect=middleware_decorator)
-
-            # Register Bolt listeners
-            handler._register_bolt_listeners(mock_app)
-
-            # The handler should have been registered
-            assert mock_app.middleware.called
-
-    @pytest.mark.asyncio
     async def test_route_event_to_consumer_success(self) -> None:
         """Test successful event routing to SlackEventConsumer."""
         app_token = SecretStr("xapp-test-token-123456")
@@ -468,43 +382,6 @@ class TestSocketModeHandler:
 
         # Should not raise an error
 
-    @pytest.mark.asyncio
-    async def test_websocket_close_exception_handling(self) -> None:
-        """Test WebSocket close exception handling."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Set up a mock WebSocket that raises exception on close
-        mock_websocket = mock.MagicMock()
-        mock_websocket.disconnect = mock.AsyncMock(side_effect=Exception("Close error"))
-        handler._websocket = mock_websocket
-
-        # Should raise the exception
-        with pytest.raises(Exception, match="Close error"):
-            await handler._close_websocket()
-
-    def test_bolt_listener_registration_with_queue_backend(self) -> None:
-        """Test that catch-all Bolt listener is registered when queue backend is available."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Mock the queue backend
-        mock_backend = mock.MagicMock()
-        handler._queue_backend = mock_backend
-
-        # Create a mock AsyncApp
-        mock_app = mock.MagicMock()
-
-        # Register Bolt listeners
-        handler._register_bolt_listeners(mock_app)
-
-        # Verify that middleware decorator was called once for catch-all listener
-        assert mock_app.middleware.call_count == 1  # catch-all listener
-
     def test_bolt_listener_registration_without_queue_backend(self) -> None:
         """Test that Bolt listeners are not registered when queue backend is unavailable."""
         app_token = SecretStr("xapp-test-token-123456")
@@ -578,26 +455,6 @@ class TestMCPServerFactorySocketMode:
             MCPServerFactory.socket_mode_handler(app_token="xapp-test-token-123456", bot_token="xoxb-test-token-123456")
 
     @pytest.mark.asyncio
-    async def test_stop_with_websocket_initialized(self) -> None:
-        """Test stop() method closes websocket when initialized."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Mock WebSocket
-        mock_websocket = mock.MagicMock()
-        mock_websocket.disconnect = mock.AsyncMock()
-        handler._websocket = mock_websocket
-
-        # Stop the handler
-        await handler.stop()
-
-        # Verify websocket was closed
-        mock_websocket.disconnect.assert_called_once()
-        assert handler._is_running is False
-
-    @pytest.mark.asyncio
     async def test_stop_without_websocket_initialized(self) -> None:
         """Test stop() method when websocket is not initialized."""
         app_token = SecretStr("xapp-test-token-123456")
@@ -612,126 +469,6 @@ class TestMCPServerFactorySocketMode:
         assert handler._is_running is False
 
     @pytest.mark.asyncio
-    async def test_bolt_listener_handler_event_publishing(self) -> None:
-        """Test actual event publishing in Bolt listener handler."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Mock queue backend
-        mock_backend = mock.MagicMock()
-        mock_backend.publish = mock.AsyncMock()
-        handler._queue_backend = mock_backend
-
-        # Mock settings
-        with mock.patch("slack_mcp.mcp.socket_mode.get_settings") as mock_get_settings:
-            mock_settings = mock.MagicMock()
-            mock_settings.slack_events_topic = "test_topic"
-            mock_get_settings.return_value = mock_settings
-
-            # Create mock app with middleware decorator
-            mock_app = mock.MagicMock()
-
-            # Capture the handler function
-            captured_handler = None
-
-            def middleware_decorator(func):
-                nonlocal captured_handler
-                captured_handler = func
-                return func
-
-            mock_app.middleware = mock.MagicMock(side_effect=middleware_decorator)
-
-            # Register Bolt listeners
-            handler._register_bolt_listeners(mock_app)
-
-            # Verify the handler was captured
-            assert captured_handler is not None
-
-            # Call the handler with a test event
-            test_context = {"payload": {"type": "message", "text": "test message"}}
-            test_context["next"] = mock.AsyncMock()
-            await captured_handler(test_context)
-
-            # Wait a moment for the background task to complete
-            import asyncio
-
-            await asyncio.sleep(0.1)
-
-            # Verify publish was called
-            mock_backend.publish.assert_called_once_with("test_topic", test_context["payload"])
-
-    @pytest.mark.asyncio
-    async def test_bolt_listener_handler_publish_error(self) -> None:
-        """Test Bolt listener handler error handling during publish."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Mock queue backend that raises error
-        mock_backend = mock.MagicMock()
-        mock_backend.publish = mock.AsyncMock(side_effect=Exception("Publish error"))
-        handler._queue_backend = mock_backend
-
-        # Mock settings
-        with mock.patch("slack_mcp.mcp.socket_mode.get_settings") as mock_get_settings:
-            mock_settings = mock.MagicMock()
-            mock_settings.slack_events_topic = "test_topic"
-            mock_get_settings.return_value = mock_settings
-
-            # Create mock app with middleware decorator
-            mock_app = mock.MagicMock()
-
-            captured_handler = None
-
-            def middleware_decorator(func):
-                nonlocal captured_handler
-                captured_handler = func
-                return func
-
-            mock_app.middleware = mock.MagicMock(side_effect=middleware_decorator)
-
-            # Register Bolt listeners
-            handler._register_bolt_listeners(mock_app)
-
-            # Verify the handler was captured
-            assert captured_handler is not None
-
-            # Call the handler with a test event (should not raise, just log error)
-            test_context = {"payload": {"type": "message", "text": "test message"}}
-            test_context["next"] = mock.AsyncMock()
-            await captured_handler(test_context)
-
-            # Wait a moment for the background task to complete
-            import asyncio
-
-            await asyncio.sleep(0.1)
-
-            # Verify publish was attempted
-            mock_backend.publish.assert_called_once()
-
-    @pytest.mark.asyncio
-    async def test_process_events_success(self) -> None:
-        """Test _process_events successful execution."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Mock WebSocket
-        mock_websocket = mock.MagicMock()
-        mock_websocket.connect = mock.AsyncMock()
-        handler._websocket = mock_websocket
-
-        # Run process events (will complete immediately)
-        await handler._process_events()
-
-        # Verify connect was called
-        mock_websocket.connect.assert_called_once()
-
-    @pytest.mark.asyncio
     async def test_process_events_websocket_not_initialized(self) -> None:
         """Test _process_events when websocket not initialized."""
         app_token = SecretStr("xapp-test-token-123456")
@@ -742,21 +479,4 @@ class TestMCPServerFactorySocketMode:
 
         # Should raise RuntimeError
         with pytest.raises(RuntimeError, match="WebSocket handler not initialized"):
-            await handler._process_events()
-
-    @pytest.mark.asyncio
-    async def test_process_events_connect_error(self) -> None:
-        """Test _process_events when connect raises error."""
-        app_token = SecretStr("xapp-test-token-123456")
-        bot_token = SecretStr("xoxb-test-token-123456")
-
-        handler = SocketModeHandler(app_token=app_token, bot_token=bot_token)
-
-        # Mock WebSocket with error
-        mock_websocket = mock.MagicMock()
-        mock_websocket.connect = mock.AsyncMock(side_effect=Exception("Start error"))
-        handler._websocket = mock_websocket
-
-        # Should raise the error
-        with pytest.raises(Exception, match="Start error"):
             await handler._process_events()

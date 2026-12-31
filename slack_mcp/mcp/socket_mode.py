@@ -12,6 +12,7 @@ which is particularly useful for:
 
 import asyncio
 import logging
+import re
 from typing import Any, Optional
 
 from abe.backends.message_queue.base.protocol import MessageQueueBackend
@@ -22,6 +23,10 @@ from slack_mcp.settings import get_settings
 from slack_mcp.webhook.event.consumer import SlackEventConsumer
 
 _LOG = logging.getLogger(__name__)
+
+
+class SocketModeConnectionError(RuntimeError):
+    """Raised when the Socket Mode connection cannot be established after all retries."""
 
 
 class SocketModeHandler:
@@ -50,7 +55,10 @@ class SocketModeHandler:
         """
         self._app_token = app_token
         self._bot_token = bot_token
-        self._websocket: Optional[Any] = None
+        self._app: Optional[Any] = None  # slack_bolt AsyncApp
+        self._bolt_handler: Optional[Any] = None  # slack_bolt AsyncSocketModeHandler
+        self._websocket: Optional[Any] = None  # the handler's SocketModeClient
+        self._serve_task: Optional["asyncio.Future[None]"] = None
         self._is_running: bool = False
         self._reconnect_attempts: int = 0
         self._max_reconnect_attempts: int = 5
@@ -59,10 +67,11 @@ class SocketModeHandler:
         self._queue_backend: Optional[MessageQueueBackend] = None
 
     async def start(self) -> None:
-        """Start the Socket Mode WebSocket connection.
+        """Start the Socket Mode connection and block until it is stopped.
 
-        This method establishes the WebSocket connection to Slack's Socket Mode API
-        and begins processing events. It handles automatic reconnection on failure.
+        Events received over the connection are acknowledged and published to the queue backend.
+        Connection failures are retried; once retries are exhausted this raises
+        :class:`SocketModeConnectionError` so the process exits non-zero.
         """
         _LOG.info("Starting Socket Mode handler")
         self._is_running = True
@@ -71,24 +80,29 @@ class SocketModeHandler:
         _LOG.info("Initializing queue backend for Socket Mode")
         self._queue_backend = load_backend()
 
-        await self._connect_with_retry()
+        try:
+            await self._connect_with_retry()
+        finally:
+            await self._close_websocket()
 
     async def stop(self) -> None:
-        """Stop the Socket Mode WebSocket connection.
+        """Stop the Socket Mode connection and release its resources.
 
-        This method gracefully closes the WebSocket connection and stops event processing.
+        Safe to call more than once and when the handler never connected.
         """
         _LOG.info("Stopping Socket Mode handler")
         self._is_running = False
-        if self._websocket:
-            await self._close_websocket()
+        if self._serve_task is not None and not self._serve_task.done():
+            self._serve_task.cancel()
+        await self._close_websocket()
 
     def _register_bolt_listeners(self, app: Any) -> None:
-        """Register Bolt listeners to publish events to queue backend.
+        """Register a catch-all Bolt event listener that publishes to the queue backend.
 
-        This method registers a catch-all listener on the AsyncApp that will publish
-        all incoming Slack events to the queue backend, allowing the existing
-        SlackEventConsumer to process them regardless of event type.
+        Bolt acknowledges an Events API request only when some listener matched it, so a catch-all
+        listener is also what makes every event get acked. The published payload is the Events API
+        envelope (``type == "event_callback"``), the same shape the webhook endpoint publishes, so
+        :class:`SlackEventConsumer` handles both sources identically.
 
         Parameters
         ----------
@@ -99,40 +113,18 @@ class SocketModeHandler:
             _LOG.warning("Queue backend not available, skipping Bolt listener registration")
             return
 
-        # Get the topic for Slack events from settings
         slack_events_topic = get_settings().slack_events_topic
         _LOG.info(f"Registering catch-all Bolt listener for queue topic: {slack_events_topic}")
 
-        # Use middleware to intercept all events
-        @app.middleware
-        async def catch_all_middleware(context):
-            """Catch all events and publish to queue before processing."""
-            if "payload" in context:
-                event = context["payload"]
-                event_type = event.get("type", "unknown")
-                _LOG.debug(f"Received event via Socket Mode: {event_type}")
-                try:
-                    if self._queue_backend:
-                        # Publish event to queue backend
-                        import asyncio
-
-                        async def publish_with_error_handling() -> None:
-                            """Publish event with proper error handling."""
-                            try:
-                                if self._queue_backend:
-                                    await self._queue_backend.publish(slack_events_topic, event)
-                                    _LOG.debug(f"Published event to queue topic: {slack_events_topic}")
-                            except Exception as e:
-                                _LOG.error(f"Error publishing event to queue: {e}")
-
-                        asyncio.create_task(publish_with_error_handling())
-                except Exception as e:
-                    _LOG.error(f"Error publishing event to queue: {e}")
-            # Call next middleware in chain if it exists
-            if hasattr(context, "next") and callable(context.next):
-                await context.next()
-            elif isinstance(context, dict) and "next" in context and callable(context["next"]):
-                await context["next"]()
+        @app.event(re.compile(".*"))
+        async def publish_event_to_queue(body: dict[str, Any]) -> None:
+            _LOG.debug(f"Received event via Socket Mode: {body.get('event', {}).get('type', 'unknown')}")
+            try:
+                if self._queue_backend:
+                    await self._queue_backend.publish(slack_events_topic, body)
+                    _LOG.debug(f"Published event to queue topic: {slack_events_topic}")
+            except Exception as e:
+                _LOG.error(f"Error publishing event to queue: {e}")
 
         _LOG.info("Catch-all Bolt listener registered successfully")
 
@@ -217,42 +209,54 @@ class SocketModeHandler:
         return {"status": "success", "channel": channel, "message": "Message sent (placeholder)"}
 
     async def _connect_with_retry(self) -> None:
-        """Establish WebSocket connection with automatic retry logic.
+        """Run the Socket Mode connection, retrying when it cannot be established.
 
-        This method implements exponential backoff for reconnection attempts
-        to handle temporary network issues and WebSocket disconnections.
+        The Bolt handler reconnects dropped connections by itself; this loop only covers failures to
+        start it (bad tokens, network down). It returns normally only after :meth:`stop`.
+
+        Raises
+        ------
+        SocketModeConnectionError
+            When the connection could not be established after the maximum number of attempts.
         """
         while self._is_running and self._reconnect_attempts < self._max_reconnect_attempts:
             try:
                 await self._initialize_websocket()
-                self._reconnect_attempts = 0
                 await self._process_events()
+                if self._is_running:
+                    raise RuntimeError("Socket Mode connection ended unexpectedly")
             except Exception as e:
                 _LOG.error(f"WebSocket connection failed: {e}", exc_info=True)
                 self._reconnect_attempts += 1
-                if self._is_running:
+                # Release the failed attempt's client before creating a new one
+                await self._close_websocket()
+                if self._is_running and self._reconnect_attempts < self._max_reconnect_attempts:
                     backoff_time = min(2**self._reconnect_attempts, 60)
                     _LOG.info(
                         f"Reconnecting in {backoff_time} seconds (attempt {self._reconnect_attempts}/{self._max_reconnect_attempts})"
                     )
                     await asyncio.sleep(backoff_time)
 
-        if self._reconnect_attempts >= self._max_reconnect_attempts:
+        if self._is_running and self._reconnect_attempts >= self._max_reconnect_attempts:
             _LOG.error("Max reconnection attempts reached. Socket Mode handler stopped.")
             _LOG.error("Please check your network connection and token validity")
+            raise SocketModeConnectionError(
+                f"Socket Mode connection failed after {self._max_reconnect_attempts} attempts"
+            )
 
     async def _initialize_websocket(self) -> None:
-        """Initialize WebSocket connection to Slack Socket Mode API.
+        """Build the Bolt app and its Socket Mode handler.
 
-        This method establishes the WebSocket connection using the app token
-        and prepares for event processing.
+        The app, the queue-publishing listener and the Socket Mode client are linked through
+        Bolt's ``AsyncSocketModeHandler`` and kept on the instance so :meth:`stop` can close them.
         """
         _LOG.info("Initializing WebSocket connection to Slack Socket Mode API")
         try:
+            from slack_bolt.adapter.socket_mode.async_handler import (
+                AsyncSocketModeHandler,
+            )
             from slack_bolt.app.async_app import AsyncApp
-            from slack_sdk.socket_mode import SocketModeClient
 
-            # Create AsyncApp with bot token
             _LOG.debug("Creating AsyncApp with bot token")
             app = AsyncApp(token=self._bot_token.get_secret_value())
 
@@ -261,9 +265,11 @@ class SocketModeHandler:
                 _LOG.info("Registering Bolt listeners for queue publishing")
                 self._register_bolt_listeners(app)
 
-            # Create Socket Mode client with app token
-            _LOG.debug("Creating SocketModeClient with app token")
-            self._websocket = SocketModeClient(app_token=self._app_token.get_secret_value())
+            _LOG.debug("Creating AsyncSocketModeHandler with app token")
+            bolt_handler = AsyncSocketModeHandler(app, self._app_token.get_secret_value())
+            self._app = app
+            self._bolt_handler = bolt_handler
+            self._websocket = bolt_handler.client
 
             _LOG.info("WebSocket connection initialized successfully")
         except ImportError as e:
@@ -277,23 +283,24 @@ class SocketModeHandler:
             raise
 
     async def _process_events(self) -> None:
-        """Process incoming Slack events from WebSocket connection.
+        """Connect and serve Socket Mode events until the connection is stopped.
 
-        This method continuously processes events received through the WebSocket
-        connection and routes them to appropriate handlers.
+        ``start_async`` connects, then blocks; the Bolt handler acks each event and reconnects
+        dropped connections. Returns normally only when :meth:`stop` cancelled it.
         """
+        if self._bolt_handler is None:
+            _LOG.error("WebSocket handler not initialized")
+            raise RuntimeError("WebSocket handler not initialized")
+
         _LOG.info("Processing WebSocket events")
+        self._serve_task = asyncio.ensure_future(self._bolt_handler.start_async())
         try:
-            # Start the Socket Mode handler
-            if self._websocket:
-                await self._websocket.connect()
-                _LOG.info("WebSocket event processing started successfully")
-            else:
-                _LOG.error("WebSocket handler not initialized")
-                raise RuntimeError("WebSocket handler not initialized")
-        except Exception as e:
-            _LOG.error(f"Error processing WebSocket events: {e}")
-            raise
+            await self._serve_task
+        except asyncio.CancelledError:
+            if self._is_running:
+                raise  # this coroutine itself was cancelled, not stopped via stop()
+        finally:
+            self._serve_task = None
 
     def _route_event_to_handler(self, event_type: str, event_data: dict[str, Any]) -> None:
         """Route WebSocket events to appropriate handlers.
@@ -378,18 +385,19 @@ class SocketModeHandler:
             _LOG.warning(f"Unknown reaction event type: {reaction_type}")
 
     async def _close_websocket(self) -> None:
-        """Close the WebSocket connection gracefully.
+        """Close the Bolt Socket Mode handler and its connection, if any.
 
-        This method ensures proper cleanup of WebSocket resources.
+        Never raises: it is used for cleanup on failure and on shutdown.
         """
+        bolt_handler = self._bolt_handler
+        self._bolt_handler = None
+        self._websocket = None
+        self._app = None
+        if bolt_handler is None:
+            return
         _LOG.info("Closing WebSocket connection")
         try:
-            if self._websocket:
-                # Stop the Socket Mode handler
-                await self._websocket.disconnect()
-                _LOG.info("WebSocket connection closed successfully")
-            else:
-                _LOG.warning("WebSocket handler not initialized, nothing to close")
+            await bolt_handler.close_async()
+            _LOG.info("WebSocket connection closed successfully")
         except Exception as e:
             _LOG.error(f"Error closing WebSocket connection: {e}")
-            raise

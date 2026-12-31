@@ -146,6 +146,7 @@ Docker deployment instructions.
 
 import logging
 import pathlib
+import sys
 from typing import Final, Optional
 
 import uvicorn
@@ -317,17 +318,24 @@ def main(argv: Optional[list[str]] = None) -> None:
         if args.transport == "socket-mode":
             # Socket Mode transport
             _LOG.info("Starting Socket Mode transport")
-            from slack_mcp.mcp.socket_mode import SocketModeHandler
+            from slack_mcp.mcp.socket_mode import (
+                SocketModeConnectionError,
+                SocketModeHandler,
+            )
 
             # Create Socket Mode handler with tokens
             handler = SocketModeHandler(
                 app_token=settings.slack_app_token, bot_token=settings.slack_bot_token  # Already validated
             )
 
-            # Run the Socket Mode handler (this blocks)
+            # Run the Socket Mode handler (this blocks until stopped)
             import asyncio
 
-            asyncio.run(handler.start())
+            try:
+                asyncio.run(handler.start())
+            except SocketModeConnectionError as e:
+                _LOG.error(f"Socket Mode stopped: {e}")
+                sys.exit(1)
 
         elif args.transport in ["sse", "streamable-http"]:
             # For HTTP-based transports, get the appropriate app using the transport-specific method
