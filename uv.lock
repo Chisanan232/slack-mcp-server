@@ -1185,6 +1185,7 @@ dependencies = [
 
 [package.optional-dependencies]
 all = [
+    { name = "aiohttp" },
     { name = "fastapi" },
     { name = "mcp", extra = ["cli"] },
     { name = "pydantic" },
@@ -1194,16 +1195,22 @@ all = [
     { name = "uvicorn" },
 ]
 mcp = [
+    { name = "aiohttp" },
+    { name = "fastapi" },
     { name = "mcp", extra = ["cli"] },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "slack-bolt" },
     { name = "slack-sdk" },
+    { name = "uvicorn" },
 ]
 webhook = [
+    { name = "aiohttp" },
     { name = "fastapi" },
+    { name = "mcp", extra = ["cli"] },
     { name = "pydantic" },
     { name = "pydantic-settings" },
+    { name = "slack-sdk" },
     { name = "uvicorn" },
 ]
 
@@ -1227,10 +1234,15 @@ pre-commit-ci = [
 [package.metadata]
 requires-dist = [
     { name = "abstract-backend", specifier = ">=0.0.1" },
+    { name = "aiohttp", marker = "extra == 'all'", specifier = ">=3.12.13,<4" },
+    { name = "aiohttp", marker = "extra == 'mcp'", specifier = ">=3.12.13,<4" },
+    { name = "aiohttp", marker = "extra == 'webhook'", specifier = ">=3.12.13,<4" },
     { name = "fastapi", marker = "extra == 'all'", specifier = ">=0.116.1" },
+    { name = "fastapi", marker = "extra == 'mcp'", specifier = ">=0.116.1" },
     { name = "fastapi", marker = "extra == 'webhook'", specifier = ">=0.116.1" },
-    { name = "mcp", extras = ["cli"], marker = "extra == 'all'", specifier = ">=1.10.1" },
-    { name = "mcp", extras = ["cli"], marker = "extra == 'mcp'", specifier = ">=1.10.1" },
+    { name = "mcp", extras = ["cli"], marker = "extra == 'all'", specifier = ">=1.10.1,<2" },
+    { name = "mcp", extras = ["cli"], marker = "extra == 'mcp'", specifier = ">=1.10.1,<2" },
+    { name = "mcp", extras = ["cli"], marker = "extra == 'webhook'", specifier = ">=1.10.1,<2" },
     { name = "pydantic", marker = "extra == 'all'", specifier = ">=2.11.7" },
     { name = "pydantic", marker = "extra == 'mcp'", specifier = ">=2.11.7" },
     { name = "pydantic", marker = "extra == 'webhook'", specifier = ">=2.11.7" },
@@ -1241,7 +1253,9 @@ requires-dist = [
     { name = "slack-bolt", marker = "extra == 'mcp'", specifier = ">=1.28.0" },
     { name = "slack-sdk", marker = "extra == 'all'", specifier = ">=3.36.0" },
     { name = "slack-sdk", marker = "extra == 'mcp'", specifier = ">=3.36.0" },
+    { name = "slack-sdk", marker = "extra == 'webhook'", specifier = ">=3.36.0" },
     { name = "uvicorn", marker = "extra == 'all'", specifier = ">=0.35.0" },
+    { name = "uvicorn", marker = "extra == 'mcp'", specifier = ">=0.35.0" },
     { name = "uvicorn", marker = "extra == 'webhook'", specifier = ">=0.35.0" },
 ]
 provides-extras = ["mcp", "webhook", "all"]
