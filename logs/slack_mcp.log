@@ -1,0 +1,511 @@
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Starting Slack MCP server: transport=MCPTransportType.STUDIO
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Running stdio transport
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Starting Slack MCP server: transport=MCPTransportType.STUDIO
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Running stdio transport
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Starting Slack MCP server: transport=MCPTransportType.STUDIO
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Running stdio transport
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Starting Slack MCP server: transport=MCPTransportType.STUDIO
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Running stdio transport
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Starting Slack MCP server: transport=MCPTransportType.STUDIO
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Running stdio transport
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Starting Slack MCP server: transport=MCPTransportType.SSE
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.entry: Running FastAPI server on 0.0.0.0:8000
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:25 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:26 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:26 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:26 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:26 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:26 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:26 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:26 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:26 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b4ced50>
+2026-12-31 15:30:26 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:26 [    INFO] slack_mcp.webhook.server: Received Slack event: app_mention
+2026-12-31 15:30:26 [    INFO] slack_mcp.webhook.server: Published event of type 'app_mention' to queue topic 'slack_events'
+2026-12-31 15:30:26 [    INFO] slack_mcp.webhook.server: Received Slack event: reaction_added
+2026-12-31 15:30:26 [    INFO] slack_mcp.webhook.server: Published event of type 'reaction_added' to queue topic 'slack_events'
+2026-12-31 15:30:26 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b4cc190>
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: Updated retry count to 10 and cleared client caches
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: Updated async client for token ending with ...date
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: Updated sync client for token ending with ...date
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: Updated retry count to 5 and cleared client caches
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: Updated retry count to 0 and cleared client caches
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: Updated retry count to 0 and cleared client caches
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: Updated retry count to 0 and cleared client caches
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:26 [    INFO] slack_mcp.client.manager: Updated retry count to 1 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated retry count to 0 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated retry count to 1 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated retry count to 0 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated async client for token ending with ...oken
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated async client for token ending with ...oken
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated retry count to 10 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 10 and client cache cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.client.manager: Updated retry count to 5 and cleared client caches
+2026-12-31 15:30:27 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 5 and client cache cleared
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Integrating MCP server with streamable-http transport
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Integrating MCP server with streamable-http transport
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: /sse-path
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: /sse-path
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Integrating MCP server with streamable-http transport
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Integrating MCP server with streamable-http transport
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Deferring Slack client initialization - token will be set later
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Integrating MCP server with streamable-http transport
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Integrating MCP server with streamable-http transport
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:27 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.app: Integrating MCP server with streamable-http transport
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:28 [ WARNING] slack_mcp.webhook.server: Queue backend health check failed: Redis connection timeout
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.server: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.app: Mounting MCP server with SSE transport at path: None
+2026-12-31 15:30:28 [    INFO] slack_mcp.integrate.app: Successfully created integrated server with both MCP and webhook functionalities
+2026-12-31 15:30:28 [ WARNING] slack_mcp.webhook.server: Queue backend health check failed: Database connection failed
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: Updated retry count to 5 and cleared client caches
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 5 and client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: Updated retry count to 0 and cleared client caches
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 0 and client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.server: Slack client cache cleared
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Stopping Socket Mode handler
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: MCP tools availability set to: True
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: MCP tools availability set to: False
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: MCP tools availability set to: True
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: MCP tools availability set to: False
+2026-12-31 15:30:28 [ WARNING] slack_mcp.mcp.socket_mode: MCP tool test_tool invoked but tools are not available
+2026-12-31 15:30:28 [   ERROR] slack_mcp.mcp.socket_mode: Cannot send message: WebSocket not connected
+2026-12-31 15:30:28 [   ERROR] slack_mcp.mcp.socket_mode: Failed to process event through consumer: Consumer error
+2026-12-31 15:30:28 [ WARNING] slack_mcp.mcp.socket_mode: Unhandled event type: unknown_type
+2026-12-31 15:30:28 [ WARNING] slack_mcp.mcp.socket_mode: Unknown message event type: unknown_message_type
+2026-12-31 15:30:28 [ WARNING] slack_mcp.mcp.socket_mode: Unknown reaction event type: unknown_reaction_type
+2026-12-31 15:30:28 [ WARNING] slack_mcp.mcp.socket_mode: Queue backend not available, skipping Bolt listener registration
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Stopping Socket Mode handler
+2026-12-31 15:30:28 [   ERROR] slack_mcp.mcp.socket_mode: WebSocket handler not initialized
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:28 [    INFO] slack_bolt.AsyncApp: ⚡️ Bolt app is running!
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:28 [    INFO] slack_bolt.AsyncApp: ⚡️ Bolt app is running!
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:28 [    INFO] slack_bolt.AsyncApp: ⚡️ Bolt app is running!
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Stopping Socket Mode handler
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:28 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b4ce350>
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:28 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:28 [    INFO] slack_bolt.AsyncApp: ⚡️ Bolt app is running!
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Stopping Socket Mode handler
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:29 [    INFO] slack_bolt.AsyncApp: ⚡️ Bolt app is running!
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Stopping Socket Mode handler
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Stopping Socket Mode handler
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:29 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b923ed0>
+2026-12-31 15:30:29 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b923b10>
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:29 [   ERROR] slack_mcp.mcp.socket_mode: WebSocket connection failed: network down
+Traceback (most recent call last):
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 225, in _connect_with_retry
+    await self._process_events()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 298, in _process_events
+    await self._serve_task
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 45, in start_async
+    await self.connect_async()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 30, in connect_async
+    await self.client.connect()
+  File "/Users/bryant/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/unittest/mock.py", line 2330, in _execute_mock_call
+    raise result
+ConnectionError: network down
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Reconnecting in 2 seconds (attempt 1/5)
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:29 [    INFO] slack_bolt.AsyncApp: ⚡️ Bolt app is running!
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Stopping Socket Mode handler
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Starting Socket Mode handler
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing queue backend for Socket Mode
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:29 [   ERROR] slack_mcp.mcp.socket_mode: WebSocket connection failed: invalid_auth
+Traceback (most recent call last):
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 225, in _connect_with_retry
+    await self._process_events()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 298, in _process_events
+    await self._serve_task
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 45, in start_async
+    await self.connect_async()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 30, in connect_async
+    await self.client.connect()
+  File "/Users/bryant/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/unittest/mock.py", line 2321, in _execute_mock_call
+    raise effect
+ConnectionError: invalid_auth
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Reconnecting in 2 seconds (attempt 1/3)
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:29 [   ERROR] slack_mcp.mcp.socket_mode: WebSocket connection failed: invalid_auth
+Traceback (most recent call last):
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 225, in _connect_with_retry
+    await self._process_events()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 298, in _process_events
+    await self._serve_task
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 45, in start_async
+    await self.connect_async()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 30, in connect_async
+    await self.client.connect()
+  File "/Users/bryant/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/unittest/mock.py", line 2321, in _execute_mock_call
+    raise effect
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 225, in _connect_with_retry
+    await self._process_events()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 298, in _process_events
+    await self._serve_task
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 45, in start_async
+    await self.connect_async()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 30, in connect_async
+    await self.client.connect()
+  File "/Users/bryant/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/unittest/mock.py", line 2321, in _execute_mock_call
+    raise effect
+ConnectionError: invalid_auth
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Reconnecting in 4 seconds (attempt 2/3)
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Initializing WebSocket connection to Slack Socket Mode API
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering Bolt listeners for queue publishing
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Registering catch-all Bolt listener for queue topic: test_slack_events
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Catch-all Bolt listener registered successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection initialized successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Processing WebSocket events
+2026-12-31 15:30:29 [   ERROR] slack_mcp.mcp.socket_mode: WebSocket connection failed: invalid_auth
+Traceback (most recent call last):
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 225, in _connect_with_retry
+    await self._process_events()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 298, in _process_events
+    await self._serve_task
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 45, in start_async
+    await self.connect_async()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 30, in connect_async
+    await self.client.connect()
+  File "/Users/bryant/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/unittest/mock.py", line 2321, in _execute_mock_call
+    raise effect
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 225, in _connect_with_retry
+    await self._process_events()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 298, in _process_events
+    await self._serve_task
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 45, in start_async
+    await self.connect_async()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 30, in connect_async
+    await self.client.connect()
+  File "/Users/bryant/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/unittest/mock.py", line 2321, in _execute_mock_call
+    raise effect
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 225, in _connect_with_retry
+    await self._process_events()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/slack_mcp/mcp/socket_mode.py", line 298, in _process_events
+    await self._serve_task
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 45, in start_async
+    await self.connect_async()
+  File "/Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.venv/lib/python3.13/site-packages/slack_bolt/adapter/socket_mode/async_base_handler.py", line 30, in connect_async
+    await self.client.connect()
+  File "/Users/bryant/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/unittest/mock.py", line 2321, in _execute_mock_call
+    raise effect
+ConnectionError: invalid_auth
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: Closing WebSocket connection
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.socket_mode: WebSocket connection closed successfully
+2026-12-31 15:30:29 [   ERROR] slack_mcp.mcp.socket_mode: Max reconnection attempts reached. Socket Mode handler stopped.
+2026-12-31 15:30:29 [   ERROR] slack_mcp.mcp.socket_mode: Please check your network connection and token validity
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.entry: Socket Mode configuration validated successfully
+2026-12-31 15:30:29 [    INFO] slack_mcp.client.manager: All client caches cleared
+2026-12-31 15:30:29 [    INFO] slack_mcp.client.manager: Updated retry count to 3 and cleared client caches
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.server: Slack client retry count set to 3 and client cache cleared
+2026-12-31 15:30:29 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b9225d0>
+2026-12-31 15:30:29 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b921590>
+2026-12-31 15:30:29 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b4ce350>
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.entry: Starting Slack MCP server: transport=MCPTransportType.SOCKET_MODE
+2026-12-31 15:30:29 [    INFO] slack_mcp.mcp.entry: Starting Socket Mode transport
+2026-12-31 15:30:29 [   ERROR] slack_mcp.mcp.entry: Socket Mode stopped: gave up
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Starting Slack event consumer
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Slack event consumer stopped
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Shutting down Slack event consumer
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Starting Slack event consumer
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Shutting down Slack event consumer
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Received stop signal, shutting down
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Slack event consumer stopped
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Starting Slack event consumer
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Shutting down Slack event consumer
+2026-12-31 15:30:29 [    INFO] slack_mcp.webhook.event.consumer: Slack event consumer stopped
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting Slack events server on 127.0.0.1:8000
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:30 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b687890>
+2026-12-31 15:30:30 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b4ce0d0>
+2026-12-31 15:30:30 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b923c50>
+2026-12-31 15:30:30 [   ERROR] asyncio: Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x10b9239d0>
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/custom.env
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:30 [ WARNING] slack_mcp.webhook.entry: Environment file not found: /Users/bryant/Bryant-Developments/slack-mcp-server-SPE-421/.env
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 127.0.0.1:8080
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 127.0.0.1:8080
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on 0.0.0.0:3000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on localhost:5000
+2026-12-31 15:30:30 [    INFO] slack_mcp.webhook.entry: Starting integrated Slack server (MCP + Webhook) on localhost:5000
+2026-12-31 15:30:31 [   ERROR] slack_mcp.webhook.server: Error deserializing Slack event: 8 validation errors for SlackEventModel
+token
+  Field required [type=missing, input_value={'challenge': 'test_challenge'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+team_id
+  Field required [type=missing, input_value={'challenge': 'test_challenge'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+api_app_id
+  Field required [type=missing, input_value={'challenge': 'test_challenge'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+event
+  Field required [type=missing, input_value={'challenge': 'test_challenge'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+type
+  Field required [type=missing, input_value={'challenge': 'test_challenge'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+event_id
+  Field required [type=missing, input_value={'challenge': 'test_challenge'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+event_time
+  Field required [type=missing, input_value={'challenge': 'test_challenge'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+authorizations
+  Field required [type=missing, input_value={'challenge': 'test_challenge'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Handling URL verification challenge (fallback)
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: app_mention
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Published event of type 'app_mention' to queue topic 'test_slack_events'
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: app_mention
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Published event of type 'app_mention' to queue topic 'test_slack_events'
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: app_mention
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Published event of type 'app_mention' to queue topic 'test_slack_events'
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: app_mention
+2026-12-31 15:30:31 [   ERROR] slack_mcp.webhook.server: Error publishing event to queue: Test publish error
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: app_mention
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Published event of type 'app_mention' to queue topic 'test_slack_events'
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Handling URL verification challenge
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: message
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Published event of type 'message' to queue topic 'test_slack_events'
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: reaction_added
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Published event of type 'reaction_added' to queue topic 'test_slack_events'
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: unknown_event_type
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Published event of type 'unknown_event_type' to queue topic 'test_slack_events'
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Received Slack event: unknown
+2026-12-31 15:30:31 [    INFO] slack_mcp.webhook.server: Published event of type 'unknown' to queue topic 'test_slack_events'
+2026-12-31 15:30:31 [ WARNING] slack_mcp.webhook.server: Queue backend health check failed: Connection failed
+2026-12-31 15:30:31 [   ERROR] slack_mcp.webhook.server: Health check failed: Backend service unavailable
+2026-12-31 15:30:31 [   ERROR] slack_mcp.webhook.server: Health check failed: Cannot convert error to string

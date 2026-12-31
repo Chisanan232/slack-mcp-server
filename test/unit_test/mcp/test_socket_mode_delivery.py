@@ -158,7 +158,8 @@ async def test_event_is_acked_and_published_once_in_webhook_shape(slack: FakeSla
     assert len(slack.acks) == 1 and slack.acks[0].envelope_id == "env-0001"
     assert len(backend.published) == 1
     topic, payload = backend.published[0]
-    assert topic == "slack_events"
+    # Topic comes from (cached) settings, which other tests may override via env; compare to the live value.
+    assert topic == settings_mod.get_settings().slack_events_topic
     # Same envelope shape the webhook endpoint publishes, so SlackEventConsumer unwraps it identically.
     assert payload["type"] == "event_callback"
     assert payload["event"]["type"] == "app_mention"
