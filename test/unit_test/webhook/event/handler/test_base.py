@@ -214,3 +214,12 @@ class TestExtensiveHandler:
 
         assert event_type in handler.handled_events
         assert handler.handled_events[event_type]["data"] == f"Test data for {event_type}"
+
+
+@pytest.mark.asyncio
+async def test_on_unknown_logs_at_debug(caplog: pytest.LogCaptureFixture) -> None:
+    """Unmatched events are observable at debug level instead of being silently dropped."""
+    with caplog.at_level("DEBUG", logger="slack_mcp.webhook.event.handler.base"):
+        await BaseSlackEventHandler().handle_event({"type": "no_such_event_type"})
+
+    assert any("no_such_event_type" in record.getMessage() for record in caplog.records)
