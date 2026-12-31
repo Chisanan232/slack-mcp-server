@@ -46,17 +46,25 @@ slack-mcp-server = "slack_mcp.mcp.entry:main"
 slack-webhook-server = "slack_mcp.webhook.entry:main"
 
 [project.optional-dependencies]
+# mcp<2: mcp 2.x no longer exports mcp.server.FastMCP, which this package imports. Lift the cap only after migrating.
+# aiohttp: slack_sdk.web.async_client imports it at module load (verified in a clean venv).
 # MCP core feature set supports SSE/Streamable transports (but doesn't support integrated mode)
 mcp = [
-    "mcp[cli]>=1.10.1",
+    "mcp[cli]>=1.10.1,<2",
     "slack-sdk>=3.36.0",
+    "aiohttp>=3.12.13,<4",
     "slack-bolt>=1.28.0",
     "pydantic>=2.11.7",
     "pydantic-settings>=2.7.1",
+    "fastapi>=0.116.1",
+    "uvicorn>=0.35.0",
 ]
 
 # HTTP server support for Slack webhook features (but doesn't support integrated mode)
 webhook = [
+    "mcp[cli]>=1.10.1,<2",
+    "slack-sdk>=3.36.0",
+    "aiohttp>=3.12.13,<4",
     "fastapi>=0.116.1",
     "uvicorn>=0.35.0",
     "pydantic>=2.11.7",
@@ -65,8 +73,9 @@ webhook = [
 
 # Everything supported by this project
 all = [
-    "mcp[cli]>=1.10.1",
+    "mcp[cli]>=1.10.1,<2",
     "slack-sdk>=3.36.0",
+    "aiohttp>=3.12.13,<4",
     "slack-bolt>=1.28.0",
     "pydantic>=2.11.7",
     "pydantic-settings>=2.7.1",
